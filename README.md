@@ -3,7 +3,7 @@
 **Your chemistry lab prep companion.**
 LabMate helps general and organic chemistry lab students prepare for each experiment. It puts the key concept, reagents, hazards and a pre-lab checklist on one screen, and adds calculators for moles, solution preparation, dilution, limiting reagent and percent yield.
 
-🔗 **Live site:** https://DEPLOYMENT-URL.vercel.app
+🔗 **Live site:** https://labmate-avb4.vercel.app
 
 > Built for *Introduction to AI Programming* (Fall 2026), Assignment 3: PRD Document & AI-Assisted Web Service Implementation.
 
@@ -66,7 +66,7 @@ labmate/
 No installation is needed. Clone the repository and serve the folder with any static server:
 
 ```bash
-git clone https://github.com/GITHUB-USERNAME/labmate.git
+git clone https://github.com/seyy1252-art/labmate.git
 cd labmate
 
 # Option 1: Python
@@ -87,7 +87,7 @@ The site is deployed on Vercel from the `main` branch of this repository:
 2. Framework preset: **Other**. Build command: none. Output directory: `./`.
 3. Every push to `main` triggers a new deployment.
 
-**Deployment URL:** https://DEPLOYMENT-URL.vercel.app
+**Deployment URL:** https://labmate-avb4.vercel.app
 
 ## Adding a new experiment
 
