@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiments · LabMate</title>
+  <meta name="description" content="Browse chemistry lab experiments with concepts, reagents, hazards and pre-lab checklists.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">⚗</span>LabMate</a>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="experiments.html" aria-current="page">Experiments</a></li>
+        <li><a href="calculator.html">Calculators</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>Experiments</h1>
+      <p>Find this week's lab, read the key concept and hazards, and work through the pre-lab checklist. Your checklist progress is saved in this browser.</p>
+    </div>
+
+    <div class="toolbar">
+      <label class="search">
+        <span aria-hidden="true">🔍</span>
+        <span class="visually-hidden">Search experiments</span>
+        <input id="search" type="search" placeholder="Search by name, reagent or concept…" autocomplete="off">
+      </label>
+    </div>
+    <div class="toolbar" style="margin-top:-.5rem">
+      <div class="chips" id="course-chips" role="group" aria-label="Filter by course"></div>
+      <div class="chips" id="type-chips" role="group" aria-label="Filter by type"></div>
+    </div>
+
+    <p class="result-count" id="result-count" aria-live="polite"></p>
+    <div class="exp-grid" id="exp-grid"></div>
+  </main>
+
+  <div class="modal-backdrop" id="modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© <span id="year"></span> LabMate · Introduction to AI Programming, Assignment 3</span>
+      <span>Always follow your instructor's procedure and the SDS.</span>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/experiments.js"></script>
+</body>
+</html>

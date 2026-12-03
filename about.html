@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About · LabMate</title>
+  <meta name="description" content="Why LabMate exists, who it is for, and how to use it safely.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">⚗</span>LabMate</a>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
+        <li><a href="calculator.html">Calculators</a></li>
+        <li><a href="about.html" aria-current="page">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>About LabMate</h1>
+      <p>A small web service built by a chemistry and energy engineering student, for students taking hands-on chemistry labs.</p>
+    </div>
+
+    <section class="prose" style="padding-top:16px">
+      <h2>The problem</h2>
+      <p>Before each lab session, students have to read a long manual, pick out the safety information, prepare a pre-lab report, and calculate reagent amounts and expected yields. This information is spread across the lab manual, safety data sheets, and lecture slides. Mistakes in stoichiometry or a missed hazard note are common, especially in the first year.</p>
+
+      <h2>What LabMate does</h2>
+      <p>LabMate puts the essentials for each experiment on one screen and adds tools that students actually use during prep:</p>
+      <ul>
+        <li><strong>Experiment guides</strong> with the key concept, reagents and their roles, hazards, and required PPE.</li>
+        <li><strong>Pre-lab checklists</strong> that save your progress in the browser, so you can prepare over several sessions.</li>
+        <li><strong>Calculators</strong> for mass ⇄ moles, solution preparation, dilution, limiting reagent and percent yield.</li>
+      </ul>
+
+      <h2>Who it is for</h2>
+      <p>First- and second-year undergraduates taking general chemistry or organic chemistry lab courses, and teaching assistants who want a quick reference to share with their sections.</p>
+
+      <div class="notice" style="margin:2rem 0">
+        <strong>Safety notice.</strong> LabMate is a study aid. The hazard notes are short summaries, not a replacement for the official procedure, your instructor's instructions, or the Safety Data Sheet (SDS) for each chemical. Always check the SDS and follow your lab's rules.
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <details>
+        <summary>Where is my checklist progress stored?</summary>
+        <p>In your browser's local storage on this device. Nothing is sent to a server, and there is no account. Clearing your browser data or switching devices resets the progress.</p>
+      </details>
+      <details>
+        <summary>Where do the molar masses come from?</summary>
+        <p>They are calculated from IUPAC standard atomic weights and rounded to two decimal places. Densities are typical values at room temperature. For custom compounds you can type your own values.</p>
+      </details>
+      <details>
+        <summary>Why does my percent yield show over 100%?</summary>
+        <p>A yield above 100% almost always means the product still contains solvent (it is not fully dry) or impurities. LabMate shows a note when this happens.</p>
+      </details>
+      <details>
+        <summary>Can I suggest a new experiment?</summary>
+        <p>Yes. Experiments are stored in a single data file (<code>js/data.js</code>) so new ones can be added without changing the page code.</p>
+      </details>
+
+      <h2>How this site was built</h2>
+      <p>LabMate was planned with a Product Requirements Document and implemented in plain HTML, CSS and JavaScript with the help of an AI coding assistant, then deployed on Vercel. It was created for the <em>Introduction to AI Programming</em> course (Fall 2026), Assignment 3.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© <span id="year"></span> LabMate · Introduction to AI Programming, Assignment 3</span>
+      <span>Always follow your instructor's procedure and the SDS.</span>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+</body>
+</html>

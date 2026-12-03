@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LabMate · Your chemistry lab prep companion</title>
+  <meta name="description" content="LabMate helps chemistry lab students prepare for each experiment with pre-lab checklists, safety summaries, and stoichiometry calculators.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">⚗</span>LabMate</a>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
+        <li><a href="calculator.html">Calculators</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">For general &amp; organic chemistry lab students</span>
+          <h1>Walk into every lab prepared.</h1>
+          <p class="lead">LabMate puts everything you need before a chemistry experiment in one place: the key concept, reagents and hazards, a step-by-step pre-lab checklist, and calculators for moles, dilutions and percent yield.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="experiments.html">Browse experiments →</a>
+            <a class="btn btn-ghost" href="calculator.html">Open calculators</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-labelledby="progress-title">
+          <h3 id="progress-title">Your lab prep <a class="small" href="experiments.html">See all</a></h3>
+          <p class="muted small">Checklists you have started are saved in this browser.</p>
+          <ul class="progress-list" id="home-progress"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>Why LabMate?</h2>
+          <p class="muted">Lab manuals are long, safety notes are scattered, and stoichiometry is easy to get wrong at 9 a.m. LabMate turns a pre-lab into three focused tools.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon" aria-hidden="true">🧪</div>
+            <h3>Experiment guides</h3>
+            <p class="muted">Concept, reagents, hazards and PPE for each experiment on one screen. Filter by course or type.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">✅</div>
+            <h3>Pre-lab checklists</h3>
+            <p class="muted">Tick off each prep step. Your progress is saved so you can pick up where you left off.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">🧮</div>
+            <h3>Stoichiometry calculators</h3>
+            <p class="muted">Mass ⇄ moles, solution prep, dilution, limiting reagent and percent yield, with built-in molar masses.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>How it works</h2>
+        </div>
+        <div class="grid-3 steps">
+          <article class="card">
+            <h3>Pick your experiment</h3>
+            <p class="muted">Search or filter the experiment list and open the guide for this week's lab.</p>
+          </article>
+          <article class="card">
+            <h3>Prepare with the checklist</h3>
+            <p class="muted">Read the concept and hazards, then work through the checklist the night before.</p>
+          </article>
+          <article class="card">
+            <h3>Calculate your yield</h3>
+            <p class="muted">Jump to the calculator with the reaction preloaded and get your theoretical and percent yield.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© <span id="year"></span> LabMate · Introduction to AI Programming, Assignment 3</span>
+      <span>Always follow your instructor's procedure and the SDS.</span>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    (function renderHomeProgress() {
+      const list = document.getElementById("home-progress");
+      const started = EXPERIMENTS
+        .map(exp => ({ exp, p: progressOf(exp) }))
+        .filter(x => x.p.done > 0)
+        .sort((a, b) => b.p.pct - a.p.pct);
+
+      if (started.length === 0) {
+        list.innerHTML = '<li class="empty">No checklists started yet. Open an experiment to begin your prep.</li>';
+        return;
+      }
+      list.innerHTML = started.slice(0, 4).map(({ exp, p }) => `
+        <li class="progress-item">
+          <a href="experiments.html#${exp.id}">
+            <div class="progress-row"><span>${escapeHTML(exp.title)}</span><span>${p.done}/${p.total}</span></div>
+            <div class="bar" role="progressbar" aria-valuenow="${p.pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${p.pct}%"></span></div>
+          </a>
+        </li>`).join("");
+    })();
+  </script>
+</body>
+</html>

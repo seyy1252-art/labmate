@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculators · LabMate</title>
+  <meta name="description" content="Chemistry lab calculators: mass and moles, solution preparation, dilution, limiting reagent and percent yield.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">⚗</span>LabMate</a>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="experiments.html">Experiments</a></li>
+        <li><a href="calculator.html" aria-current="page">Calculators</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>Calculators</h1>
+      <p>Quick stoichiometry for lab prep and lab reports. Molar masses for common lab chemicals are built in, or enter your own.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Calculator type">
+      <button class="tab" role="tab" id="tab-moles" aria-controls="moles" aria-selected="true">Mass ⇄ Moles</button>
+      <button class="tab" role="tab" id="tab-solution" aria-controls="solution" aria-selected="false">Solution &amp; Dilution</button>
+      <button class="tab" role="tab" id="tab-yield" aria-controls="yield" aria-selected="false">Limiting Reagent &amp; Yield</button>
+    </div>
+
+    <!-- Mass ⇄ Moles -->
+    <section class="panel" id="moles" role="tabpanel" aria-labelledby="tab-moles" style="padding-top:0">
+      <div class="calc-grid">
+        <div class="card">
+          <div class="field">
+            <label for="m-compound">Compound</label>
+            <select id="m-compound"></select>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="m-mw">Molar mass (g/mol)</label>
+              <input id="m-mw" type="number" min="0" step="any" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="m-density">Density (g/mL)</label>
+              <input id="m-density" type="number" min="0" step="any" inputmode="decimal" placeholder="liquids only">
+            </div>
+          </div>
+          <div class="field">
+            <label for="m-amount">Amount you have</label>
+            <div class="input-unit">
+              <input id="m-amount" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 2.00">
+              <select id="m-unit" aria-label="Unit">
+                <option value="g">g</option>
+                <option value="mg">mg</option>
+                <option value="mL">mL</option>
+                <option value="mol">mol</option>
+                <option value="mmol">mmol</option>
+              </select>
+            </div>
+            <span class="hint">mL needs a density. Choose mol to convert moles back to mass.</span>
+          </div>
+          <p class="form-error" id="m-error"></p>
+        </div>
+        <div class="result" aria-live="polite">
+          <div class="label">Moles</div>
+          <div class="big" id="m-out-mol">–</div>
+          <hr>
+          <div class="row-2">
+            <div><div class="label">Mass</div><div id="m-out-g" style="font-weight:700">–</div></div>
+            <div><div class="label">Volume (liquid)</div><div id="m-out-ml" style="font-weight:700">–</div></div>
+          </div>
+          <hr>
+          <div class="label">Formula</div>
+          <div id="m-out-formula">–</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solution & dilution -->
+    <section class="panel" id="solution" role="tabpanel" aria-labelledby="tab-solution" hidden style="padding-top:0">
+      <div class="calc-grid">
+        <div class="card">
+          <h3>Make a solution</h3>
+          <p class="muted small">How much solid do I weigh for a given concentration and volume?</p>
+          <div class="field">
+            <label for="s-compound">Solute</label>
+            <select id="s-compound"></select>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="s-conc">Concentration (M)</label>
+              <input id="s-conc" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 0.10">
+            </div>
+            <div class="field">
+              <label for="s-vol">Final volume (mL)</label>
+              <input id="s-vol" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 250">
+            </div>
+          </div>
+          <div class="field">
+            <label for="s-mw">Molar mass (g/mol)</label>
+            <input id="s-mw" type="number" min="0" step="any" inputmode="decimal">
+          </div>
+
+          <hr style="border:0;border-top:1px solid var(--line);margin:1.5rem 0">
+
+          <h3>Dilution (C₁V₁ = C₂V₂)</h3>
+          <p class="muted small">Fill in any three values. The empty one is calculated.</p>
+          <div class="row-2">
+            <div class="field"><label for="d-c1">C₁ stock (M)</label><input id="d-c1" type="number" min="0" step="any" inputmode="decimal"></div>
+            <div class="field"><label for="d-v1">V₁ stock (mL)</label><input id="d-v1" type="number" min="0" step="any" inputmode="decimal"></div>
+            <div class="field"><label for="d-c2">C₂ final (M)</label><input id="d-c2" type="number" min="0" step="any" inputmode="decimal"></div>
+            <div class="field"><label for="d-v2">V₂ final (mL)</label><input id="d-v2" type="number" min="0" step="any" inputmode="decimal"></div>
+          </div>
+          <p class="form-error" id="d-error"></p>
+        </div>
+        <div class="result" aria-live="polite">
+          <div class="label">Mass of solute to weigh</div>
+          <div class="big" id="s-out">–</div>
+          <div class="small" id="s-out-detail" style="color:#b8c2d6"></div>
+          <hr>
+          <div class="label">Dilution result</div>
+          <div class="big" id="d-out">–</div>
+          <div class="small" id="d-out-detail" style="color:#b8c2d6"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Limiting reagent & yield -->
+    <section class="panel" id="yield" role="tabpanel" aria-labelledby="tab-yield" hidden style="padding-top:0">
+      <div class="calc-grid">
+        <div class="card">
+          <div class="field">
+            <label for="y-reaction">Reaction</label>
+            <select id="y-reaction"></select>
+          </div>
+          <div class="equation" id="y-equation"></div>
+          <div id="y-reactants" style="margin-top:1rem"></div>
+          <div class="field">
+            <label for="y-actual">Actual product mass you obtained (g)</label>
+            <input id="y-actual" type="number" min="0" step="any" inputmode="decimal" placeholder="after drying">
+          </div>
+        </div>
+        <div class="result" aria-live="polite">
+          <div class="label">Limiting reagent</div>
+          <div class="big" id="y-limiting" style="font-size:1.4rem">–</div>
+          <hr>
+          <div class="label">Theoretical yield</div>
+          <div class="big" id="y-theory">–</div>
+          <div class="small" id="y-theory-mol" style="color:#b8c2d6"></div>
+          <hr>
+          <div class="label">Percent yield</div>
+          <div class="big" id="y-percent">–</div>
+          <div class="bar" style="margin-top:.5rem"><span id="y-bar" style="width:0%"></span></div>
+          <p class="small" id="y-note" style="color:#b8c2d6;margin:.6rem 0 0"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© <span id="year"></span> LabMate · Introduction to AI Programming, Assignment 3</span>
+      <span>Always follow your instructor's procedure and the SDS.</span>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/calculator.js"></script>
+</body>
+</html>
